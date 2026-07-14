@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vankal Infra Project - Business Dashboard</title>
+    <!-- Tailwind CSS for Modern UI Design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandDark: '#0f172a',
+                        brandPrimary: '#f97316', // Infrastructure Orange
+                        brandSecondary: '#3b82f6', // Professional Blue
+                        brandSuccess: '#10b981', // Compliance Green
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col md:flex-row">
+
+    <!-- 1. Sidebar / Navigation Panel -->
+    <aside class="w-full md:w-64 bg-slate-950 border-r border-slate-800 flex flex-col justify-between shrink-0">
+        <div>
+            <!-- Dashboard Brand Header -->
+            <div class="p-6 border-b border-slate-800 flex items-center space-x-3">
+                <div class="bg-brandPrimary p-2 rounded-lg text-white">
+                    <i class="fa-solid fa-hard-hat text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-sm tracking-wider uppercase text-slate-200">VANKAL INFRA</h2>
+                    <span class="text-xs text-brandPrimary font-semibold">PROJECT</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Navigation Tabs -->
+            <nav class="p-4 space-y-2">
+                <button onclick="switchTab('dashboard')" id="btn-dashboard" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-900 transition active bg-slate-900 text-white font-medium border-l-4 border-brandPrimary">
+                    <i class="fa-solid fa-chart-line text-brandPrimary"></i>
+                    <span>Control Panel</span>
+                </button>
+                <button onclick="switchTab('services')" id="btn-services" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-900 transition hover:text-slate-100">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Core Verticals</span>
+                </button>
+                <button onclick="switchTab('fleet')" id="btn-fleet" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-900 transition hover:text-slate-100">
+                    <i class="fa-solid fa-truck-pickup"></i>
+                    <span>Machinery & Fleet</span>
+                </button>
+                <button onclick="switchTab('compliance')" id="btn-compliance" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-900 transition hover:text-slate-100">
+                    <i class="fa-solid fa-file-shield"></i>
+                    <span>MSME & GST Docs</span>
+                </button>
+                <button onclick="switchTab('contact')" id="btn-contact" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-900 transition hover:text-slate-100">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Proprietor Desk</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer / Verified Status -->
+        <div class="p-4 border-t border-slate-800 bg-slate-950/50">
+            <div class="flex items-center space-x-2 text-xs text-brandSuccess font-medium">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>MSME & GST Registered</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 2. Main Content Area -->
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <!-- Top Status Bar -->
+        <header class="bg-slate-950/80 border-b border-slate-800 p-4 md:px-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">Kailash Singh — Operations Desk</h1>
+                <p class="text-xs text-slate-400 mt-1">Vankal Infra Project Portal • Year 2026</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+                <span class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                    <span class="h-2 w-2 rounded-full bg-brandSuccess"></span> GST: Active
+                </span>
+                <span class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-full flex items-center gap-1.5">
+                    <span class="h-2 w-2 rounded-full bg-brandSecondary"></span> MSME Status: Micro Enterprise
+                </span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Dashboard Container -->
+        <div class="p-4 md:p-8 max-w-7xl w-full mx-auto space-y-8">
+
+            <!-- ================== TAB: OVERVIEW / CONTROL PANEL ================== -->
+            <div id="tab-dashboard" class="tab-content active space-y-8">
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-start">
+                            <p class="text-sm text-slate-400 font-medium">Primary Industry</p>
+                            <i class="fa-solid fa-mountain text-brandPrimary text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mt-2">Quarrying & Construction</h3>
+                        <p class="text-xs text-brandSuccess font-semibold mt-2"><i class="fa-solid fa-check-double"></i> Verified NIC Code 08106</p>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-start">
+                            <p class="text-sm text-slate-400 font-medium">Proprietor Name</p>
+                            <i class="fa-solid fa-id-card text-brandSecondary text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mt-2">Kailash Singh</h3>
+                        <p class="text-xs text-slate-400 mt-2"><i class="fa-solid fa-location-dot text-brandPrimary"></i> Barmer, Rajasthan</p>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-start">
+                            <p class="text-sm text-slate-400 font-medium">Verified Phone No.</p>
+                            <i class="fa-solid fa-phone text-brandSuccess text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mt-2">7340530428</h3>
+                        <p class="text-xs text-slate-400 mt-2"><i class="fa-solid fa-envelope"></i> 73kailashbanna@gmail.com</p>
+                    </div>
+                    <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
+                        <div class="flex justify-between items-start">
+                            <p class="text-sm text-slate-400 font-medium">Udyam Registration ID</p>
+                            <i class="fa-solid fa-stamp text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mt-2 truncate text-slate-200">UDYAM-RJ-05-0074706</h3>
+                        <p class="text-xs text-slate-400 mt-2">Classified Year: 2026-27</p>
+                    </div>
+                </div>
+
+                <!-- Main Overview Widgets -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Dynamic Overview Map/Visual Representation -->
+                    <div class="lg:col-span-2 bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between">
+                        <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+                            <h3 class="font-bold text-lg text-slate-100"><i class="fa-solid fa-compass-drafting text-brandPrimary mr-2"></i>Engineering Operations Map</h3>
+                            <span class="text-xs bg-brandPrimary/20 text-brandPrimary px-2 py-1 rounded font-semibold">Rajasthan Zone</span>
+                        </div>
+                        <div class="p-6 h-64 flex items-center justify-center bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] text-center relative">
+                            <div>
+                                <i class="fa-solid fa-map-location-dot text-slate-700 text-6xl mb-3"></i>
+                                <p class="text-slate-400 text-sm max-w-sm">Headquartered in <strong>Barmer (Chohtan sub-district)</strong> with heavy machinery field footprint across operational quarrying and construction routes.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-slate-900 border-t border-slate-800 flex justify-between text-xs text-slate-400">
+                            <span><i class="fa-solid fa-compass"></i> Coordination Range: State-wide</span>
+                            <span>GSTIN: 08ODSPS1516N1ZH</span>
+                        </div>
+                    </div>
+
+                    <!-- Side Operational Summary Box -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-lg mb-4 text-slate-200"><i class="fa-solid fa-list-check text-brandSecondary mr-2"></i>Firm Brief Overview</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                Vankal Infra Project operates as a multifaceted modern enterprise, specializing in civil infrastructure contracting, stone-quarrying crushing plants, regional cab logistics, and climate solution engineering.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-400">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-[6px] text-brandPrimary"></i> Core Quarry Ops: Chohtan, Barmer</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-[6px] text-brandPrimary"></i> Excavators & Heavy Loading Equipment</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-circle text-[6px] text-brandPrimary"></i> Micro Enterprise Classification</li>
+                            </ul>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-slate-800">
+                            <button onclick="switchTab('services')" class="w-full bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 py-2.5 rounded-lg text-xs font-semibold tracking-wide transition">
+                                View Core Services
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ================== TAB: CORE VERTICALS / WORK SERVICES ================== -->
+            <div id="tab-services" class="tab-content space-y-8">
+                <div>
+                    <h2 class="text-2xl font-extrabold tracking-tight text-white mb-2">Core Business Verticals</h2>
+                    <p class="text-sm text-slate-400">Official commercial services registered and operated by Vankal Infra Project.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Service 1 -->
+                    <div class="bg-slate-950 rounded-2xl border border-slate-800 p-6 flex flex-col justify-between hover:border-brandPrimary/40 transition">
+                        <div>
+                            <div class="h-12 w-12 rounded-xl bg-brandPrimary/10 text-brandPrimary flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-road"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">1. Civil Construction Work</h3>
+                            <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                                Professional executing contractors for high-grade asphalt road building, commercial boundary walls, and state governmental infrastructure development tenders.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-900 pt-4 mt-4 flex justify-between text-xs text-slate-500">
+                            <span>NIC Code: 42909 / 43229</span>
+                            <span>Tender Compliant</span>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-slate-950 rounded-2xl border border-slate-800 p-6 flex flex-col justify-between hover:border-brandSecondary/40 transition">
+                        <div>
+                            <div class="h-12 w-12 rounded-xl bg-brandSecondary/10 text-brandSecondary flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-taxi"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">2. Cab & Land Transport Services</h3>
+                            <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                                Premium localized transport and commercial cab management services offering secure outstation commutes, corporate field trips, and operator fleet supply logistics.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-900 pt-4 mt-4 flex justify-between text-xs text-slate-500">
+                            <span>NIC Code: 49224 (Taxi Operation)</span>
+                            <span>Fleet Management</span>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-slate-950 rounded-2xl border border-slate-800 p-6 flex flex-col justify-between hover:border-brandSuccess/40 transition">
+                        <div>
+                            <div class="h-12 w-12 rounded-xl bg-brandSuccess/10 text-brandSuccess flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-snowflake"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-100 mb-2">3. HVAC / Air Conditioning Services</h3>
+                            <p class="text-sm text-slate-400 mb-4 leading-relaxed">
+                                End-to-end commercial plumbing, heating, ventilation, and complex industrial/residential split and central air conditioning installations and repair activities.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-900 pt-4 mt-4 flex justify-between text-xs text-slate-500">
+                            <span>NIC Code: 43229 (Plumbing & HVAC)</span>
+                            <span>Engineering Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ================== TAB: MACHINERY & FLEET GALLERY ================== -->
+            <div id="tab-fleet" class="tab-content space-y-8">
+                <div class="flex justify-between items-end">
+                    <div>
+                        <h2 class="text-2xl font-extrabold tracking-tight text-white mb-2">Active Fleet & Machinery Yard</h2>
+                        <p class="text-sm text-slate-400">Our heavy-duty earthmovers, material logistics tractors, and rock crushing installations.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Hyundai Excavator 150L -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden">
+                        <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+                            <h4 class="font-bold text-slate-200">Hyundai Excavator 150L SMART</h4>
+                            <span class="text-xs bg-brandPrimary/20 text-brandPrimary px-2 py-0.5 rounded font-semibold">Active at Quarry</span>
+                        </div>
+                        <div class="relative bg-slate-900 aspect-video flex items-center justify-center text-center p-4">
+                            <!-- VIDEO / IMAGE PLACEHOLDER -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent z-10"></div>
+                            <!-- Developer Note: Aap is source tag ke src value ko apne uploaded video link se replace kar sakte hain -->
+                            <video class="absolute inset-0 w-full h-full object-cover" muted autoplay loop playsinline>
+                                <source src="" type="video/mp4">
+                            </video>
+                            <div class="z-20 text-center">
+                                <i class="fa-solid fa-play-circle text-4xl text-brandPrimary mb-2"></i>
+                                <p class="text-xs text-slate-300 font-medium">Stone Loading & Quarry Video Slot</p>
+                                <span class="text-[10px] text-slate-500 block mt-1">Replace video path in index.html as needed</span>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <p class="text-sm text-slate-400">Heavy-duty bucket machinery actively deployed for structural stone quarry operations, rock breaking, loading, and dynamic highway excavation sites.</p>
+                            <div class="flex justify-between text-xs text-slate-500 pt-3 border-t border-slate-900">
+                                <span>Excavation Fleet: Unit-01</span>
+                                <span>Hydraulic Smart Pack</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stone Crusher Plant -->
+                    <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden">
+                        <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+                            <h4 class="font-bold text-slate-200">Stone Crusher Plant Operations</h4>
+                            <span class="text-xs bg-brandPrimary/20 text-brandPrimary px-2 py-0.5 rounded font-semibold">Chohtan, Barmer</span>
+                        </div>
+                        <div class="relative bg-slate-900 aspect-video flex items-center justify-center text-center p-4">
+                            <!-- IMAGE PLACEHOLDER -->
+                            <div class="absolute inset-0 bg-slate-950/70 z-10"></div>
+                            <div class="z-20">
+                                <i class="fa-solid fa-industry text-4xl text-brandPrimary mb-2"></i>
+                                <p class="text-xs text-slate-300 font-medium">High O
